@@ -1,0 +1,51 @@
+print("========Mi Super Calculadora==========")
+num_1 = float(input("Escriba el valor del primer numero: "))
+num_2 = float(input("Escriba el valor del segundo numero: "))
+operacion = input("¿Cual operacion deseas hacer? +, -, *, / -> ")
+
+def suma(num_1, num_2):
+    return num_1 + num_2
+
+if operacion == "+":
+    resultado = suma(num_1, num_2)
+    print("El resultado de la suma es: ", resultado)
+
+def calculadora(num_1, num_2, operacion):
+    """
+    Función que realiza operaciones básicas de una calculadora simple.
+    
+    Parámetros:
+    num_1 (float): Primer número
+    num_2 (float): Segundo número
+    operacion (str): Operación a realizar ('sumar', 'restar', 'multiplicar', 'dividir')
+    
+    Retorna:
+    Resultado de la operación o mensaje de error.
+    """
+    
+    if operacion == "sumar":
+        return num_1 + num_2
+    
+    elif operacion == "restar":
+        return num_1 - num_2
+    
+    elif operacion == "multiplicar":
+        return num_1 * num_2
+    
+    elif operacion == "dividir":
+        if num_2 == 0:
+            return "Error: No se puede dividir entre cero."
+        return num_1 / num_2
+    
+    else:
+        return "Error: Operación no válida."
+    
+# Solicitar datos al usuario
+num_1 = float(input("Ingresa el primer número: "))
+num_2 = float(input("Ingresa el segundo número: "))
+operacion = input("Ingresa la operación (sumar, restar, multiplicar, dividir): ")
+
+# Llamar a la función
+resultado = calculadora(num_1, num_2, operacion)
+
+print("Resultado:", resultado)
